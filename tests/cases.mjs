@@ -18,6 +18,10 @@ export const cases = [
   { name: 'no home cards', valid: true, edit: desk => { delete desk.home; return desk } },
   { name: 'a seat that uses a plugin capability', valid: true, edit: desk => { desk.seats[0].uses = ['video.trim']; return desk } },
   { name: 'a project name proposed from the repository', valid: true, edit: desk => { question(desk, 'name').from = 'repository-name'; return desk } },
+  { name: 'a question of the desk\'s own', valid: true, edit: desk => {
+    desk.steps[0].questions.push({ id: 'sources', kind: 'long-text', fills: 'project.context.sources', label: 'Which sources should the team read first?' })
+    return desk
+  } },
   { name: 'workflow columns in format 2', valid: true, edit: desk => {
     desk.format = 2
     desk.seats[1].optional = false
@@ -57,6 +61,8 @@ export const cases = [
   { name: 'no question for the project name', valid: false, edit: desk => { desk.steps[0].questions.splice(1, 1); return desk } },
   { name: 'a kind of question the app does not know', valid: false, edit: desk => { question(desk, 'goal').kind = 'choice'; return desk } },
   { name: 'an answer that fills something else', valid: false, edit: desk => { question(desk, 'goal').fills = 'project.access'; return desk } },
+  { name: 'an own question with a name that is not an ID', valid: false, edit: desk => { question(desk, 'goal').fills = 'project.context.Main Sources'; return desk } },
+  { name: 'an own question with no name', valid: false, edit: desk => { question(desk, 'goal').fills = 'project.context.'; return desk } },
   { name: 'a folder question that names a path', valid: false, edit: desk => { question(desk, 'folder').default = '/tmp'; return desk } },
   { name: 'a power question with its own words', valid: false, edit: desk => { question(desk, 'access').label = 'Give the team full access?'; return desk } },
   { name: 'a power question with an answer', valid: false, edit: desk => { question(desk, 'on-its-own').default = true; return desk } },

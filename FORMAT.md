@@ -48,7 +48,7 @@ A step has an `id`, a `title` of at most 60 characters, and 1 to 10 questions. S
 | Kind | Fields | What it does |
 |---|---|---|
 | `folder` | `id`, `kind`, `fills`, `label`, `help`, `required` | The person chooses a folder on their computer. `fills` is `project.folder`. A desk never names a path. |
-| `text` | `id`, `kind`, `fills`, `label`, `help`, `required`, `default`, `from` | One line. `fills` is `project.name` or `project.goal`. |
+| `text` | `id`, `kind`, `fills`, `label`, `help`, `required`, `default`, `from` | One line. `fills` is `project.name`, `project.goal`, or `project.context.<id>` for a question of the desk's own. |
 | `long-text` | The same as `text` | Several lines. |
 | `seat` | `id`, `kind`, `seat` | The person chooses who sits in that seat. |
 | `power` | `id`, `kind`, `asks` | The app asks about what the team may do, in its own words. |
@@ -56,6 +56,7 @@ A step has an `id`, a `title` of at most 60 characters, and 1 to 10 questions. S
 
 - `label` has at most 160 characters and `help` at most 300.
 - `default` proposes an answer: at most 120 characters for the name and 1,000 for the goal.
+- A question of the desk's own fills `project.context.<id>`, where `<id>` has the same shape as the desk's `id`, such as `project.context.sources`. The answer is kept with the project for its team to read. Use it for what only your desk needs to know: the sources to read, the account to post from, the window to record.
 - `from` can be `repository-name`, only on the question that fills `project.name`: the app proposes the repository's name.
 
 ### What the team may do

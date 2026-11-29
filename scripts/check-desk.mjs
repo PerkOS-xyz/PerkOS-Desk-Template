@@ -8,6 +8,8 @@ export const DESK_FORMAT = 1
 export const COLUMNS_FORMAT = 2
 export const TIERS = ['public', 'account', 'member']
 export const TEXT_TARGETS = ['project.name', 'project.goal']
+/** A desk's own question fills project.context.<id>: the answer is kept with the project for its team to read. */
+export const CONTEXT_PREFIX = 'project.context.'
 export const POWER_TARGETS = ['project.access', 'project.allow', 'project.review', 'project.merger', 'project.mergeAfterApproval', 'project.selfRepair', 'project.autoRun']
 export const DETECTORS = ['repository', 'checks']
 export const SPARKY_GROUPS = ['look', 'decide', 'conflicts', 'too-large', 'rounds', 'checks', 'cancelled', 'waiting', 'running']
@@ -142,7 +144,8 @@ function readQuestion(value, where, seats) {
     return { id: questionId, target: 'project.folder' }
   }
   only(value, ['id', 'kind', 'fills', 'label', 'help', 'required', 'default', 'from'], where, 'is not something a written question takes.')
-  const fills = oneOf(value.fills, TEXT_TARGETS, `${where}.fills`, 'What the answer fills')
+  const own = typeof value.fills === 'string' && value.fills.startsWith(CONTEXT_PREFIX) && ID.test(value.fills.slice(CONTEXT_PREFIX.length))
+  const fills = own ? value.fills : oneOf(value.fills, [...TEXT_TARGETS, `${CONTEXT_PREFIX}<id>`], `${where}.fills`, 'What the answer fills')
   if (value.from !== undefined && (value.from !== 'repository-name' || fills !== 'project.name')) return fail(`${where}.from`, 'only the project\'s name can be proposed from the repository\'s name.')
   if (value.default !== undefined) text(value.default, `${where}.default`, fills === 'project.name' ? LIMITS.projectName : LIMITS.projectGoal, { lines: fills === 'project.goal' })
   return { id: questionId, target: fills }

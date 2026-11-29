@@ -1,0 +1,55 @@
+{
+  "id": "starter",
+  "format": 1,
+  "version": 1,
+  "tier": "public",
+  "name": "Starter desk",
+  "description": "A small team for work in a folder on this computer: one seat does each task and one reviews it.",
+  "sparky": {
+    "greeting": "I watch the work and the reviews for you. Ask me what needs you, or press Status."
+  },
+  "home": ["flow", "problems", "open-tasks"],
+  "seats": [
+    {
+      "id": "worker",
+      "role": "builder",
+      "name": "Worker",
+      "instructions": "Do the task in the project folder and nowhere else. Read the project goal first. When you finish, say what you made, where it is, and how the reviewer can check it."
+    },
+    {
+      "id": "reviewer",
+      "role": "reviewer",
+      "name": "Reviewer",
+      "optional": true,
+      "instructions": "Check the finished work against the task and the project goal. Approve it when it does what was asked. Otherwise send it back with the exact changes needed."
+    }
+  ],
+  "steps": [
+    {
+      "id": "project",
+      "title": "The project",
+      "questions": [
+        { "id": "folder", "kind": "folder", "fills": "project.folder", "label": "Which folder on this computer holds the work?", "help": "The team reads and writes only inside this folder.", "required": true },
+        { "id": "name", "kind": "text", "fills": "project.name", "label": "What do we call this project?", "required": true },
+        { "id": "goal", "kind": "long-text", "fills": "project.goal", "label": "What should be true when the project is done?", "help": "Sparky plans from this, and every task reads it.", "required": true }
+      ]
+    },
+    {
+      "id": "team",
+      "title": "The team",
+      "questions": [
+        { "id": "who-works", "kind": "seat", "seat": "worker" },
+        { "id": "who-reviews", "kind": "seat", "seat": "reviewer" }
+      ]
+    },
+    {
+      "id": "reach",
+      "title": "What the team may do",
+      "questions": [
+        { "id": "access", "kind": "power", "asks": "project.access" },
+        { "id": "review", "kind": "power", "asks": "project.review" },
+        { "id": "on-its-own", "kind": "power", "asks": "project.autoRun" }
+      ]
+    }
+  ]
+}

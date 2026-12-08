@@ -2,6 +2,8 @@
 
 Start here to build a desk for PerkOS Runtime.
 
+[PerkOS Runtime](https://perkos.xyz/runtime) is the desktop app of [PerkOS AI](https://perkos.xyz), where a small business runs its own team of AI agents on a shared board and approves every result.
+
 A desk is the template a person picks when they start a project. It brings a team (the seats), asks the person a few questions, and the project is ready to work. A desk is one JSON file: it is data and holds no code.
 
 ## Create your desk
